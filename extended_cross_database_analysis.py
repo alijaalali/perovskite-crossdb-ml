@@ -194,7 +194,7 @@ results["internal_vs_final_clarification"] = {
              "final model retrained on ALL MP compounds (0% held out), since no "
              "Alexandria label is ever used for training/selection either way. The "
              "two are not directly comparable sample-size-for-sample-size, which is "
-             "stated explicitly in the manuscript.")
+             "stated explicitly in the write-up.")
 }
 
 # Composition-overlap-split accuracy

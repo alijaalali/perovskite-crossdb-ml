@@ -1,4 +1,4 @@
-# Figure generation for the perovskite cross-database ML manuscript. Regenerates
+# Figure generation for the perovskite cross-database ML study. Regenerates
 # every figure from the single authoritative data source (extended_cross_database_
 # analysis.json + final_model_predictions_*.csv) so no figure can drift out of sync
 # with the tables/text.

@@ -1,6 +1,6 @@
 # Cross-database ML for perovskite-oxide formation energy and band gap (Materials Project vs. Alexandria)
 
-Scripts used to build features, train models, run robustness/sensitivity analyses, and generate figures/tables for the manuscript.
+Scripts used to build features, train models, run robustness/sensitivity analyses, and generate figures/tables for this study.
 
 ## Pipeline order
 
@@ -18,9 +18,10 @@ Set `PEROVSKITE_HOME` to the directory that holds `data/` (default: the director
 10. `size_matched_control_and_tm_subgroup_checks.py` - random-removal control and PBEsol offset by transition-metal subgroup
 11. `benchmark_models_internal_and_external.py` - single-pass internal and external 11-model benchmark (Supplementary Tables S3 and S4)
 12. `summarize_main_results.py` - writes `data/metrics.json` (Table 1 values with bootstrap intervals)
-13. `make_figures.py` - manuscript and Supplementary Material figures (`FIGURE_DIR` sets the output folder)
+13. `make_figures.py` - main-text and Supplementary Material figures (`FIGURE_DIR` sets the output folder)
+14. `hubbard_u_exclusion_and_resampling_sensitivity_checks.py` - additional sensitivity/robustness checks: chemical-subclass check for the composition-novel subset, Hubbard-+U-element-exclusion sensitivity, sample-size-matched resampling, a Kolmogorov-Smirnov/overlap-coefficient check on the tolerance-factor distributions, a one-hot-vs-raw-numeric space-group encoding comparison, and training/validation loss curves; writes `sensitivity_and_resampling_checks.json` and `training_validation_loss_curves.json`
 
-Steps 3 to 13 were re-run in this order from the deposited inputs and reproduce every number in the manuscript.
+Steps 3 to 14 were re-run in this order from the deposited inputs and reproduce every reported number.
 
 ## Requirements
 
@@ -35,6 +36,7 @@ See `requirements.txt` (Python 3.11; numpy 2.4.6, pandas 2.3.3, scikit-learn 1.9
 - `final_model_predictions_*.csv` - per-compound true and predicted values of the final model for every transfer test (and the MP-internal split)
 - `metrics.json`, `extended_cross_database_analysis.json`, `connectivity_and_robustness_checks.json`, `extended_robustness_and_sensitivity_checks.json`, `size_matched_control_and_tm_subgroup_checks.json`, `benchmark_models_internal_and_external.json` - all reported metrics
 - `pbesol_offset_detail.csv`, `connectivity_validation_detail.csv` - per-compound details
+- `sensitivity_and_resampling_checks.json`, `training_validation_loss_curves.json` - outputs of step 14
 - `initial_run/` - output of the first-pass scripts (steps 3 and 4)
 
 The raw Alexandria convex-hull archives (about 240 MB) are not included; they are public at https://alexandria.icams.rub.de and are needed only for step 6.
